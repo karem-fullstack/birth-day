@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>عيد ميلاد سعيد! 🎉</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+            text-align: center;
+            z-index: 10;
+            position: relative;
+        }
+        
+        header {
+            margin-bottom: 2rem;
+        }
+        
+        h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.3);
+        }
+        
+        .age {
+            font-size: 5rem;
+            font-weight: bold;
+            color: #FFD700;
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+            margin: 1rem 0;
+        }
+        
+        .message {
+            font-size: 1.5rem;
+            line-height: 1.6;
+            margin: 2rem auto;
+            max-width: 800px;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 1.5rem;
+            border-radius: 15px;
+            backdrop-filter: blur(5px);
+        }
+        
+        .countdown {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        
+        .countdown-item {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 1rem;
+            border-radius: 10px;
+            min-width: 100px;
+            backdrop-filter: blur(5px);
+        }
+        
+        .countdown-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+        }
+        
+        .countdown-label {
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+        }
+        
+        .balloon {
+            position: absolute;
+            width: 40px;
+            height: 50px;
+            border-radius: 50%;
+            z-index: 1;
+        }
+        
+        .balloon:before {
+            content: "";
+            position: absolute;
+            width: 1px;
+            height: 50px;
+            background: rgba(255, 255, 255, 0.7);
+            top: 50px;
+            left: 20px;
+        }
+        
+        .firework {
+            position: absolute;
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            box-shadow: 0 0 5px 2px rgba(255, 255, 255, 0.8);
+            z-index: 2;
+        }
+        
+        .cake {
+            margin: 2rem auto;
+            width: 200px;
+            height: 100px;
+            position: relative;
+        }
+        
+        .cake-base {
+            width: 180px;
+            height: 40px;
+            background: #8B4513;
+            border-radius: 10px;
+            margin: 0 auto;
+        }
+        
+        .cake-top {
+            width: 200px;
+            height: 60px;
+            background: #FFB6C1;
+            border-radius: 50% 50% 0 0;
+            position: absolute;
+            top: -30px;
+            left: 0;
+        }
+        
+        .candle {
+            width: 10px;
+            height: 30px;
+            background: #FFF;
+            position: absolute;
+            top: -60px;
+            left: 95px;
+            border-radius: 5px 5px 0 0;
+        }
+        
+        .flame {
+            width: 15px;
+            height: 20px;
+            background: #FF4500;
+            border-radius: 50% 50% 20% 20%;
+            position: absolute;
+            top: -80px;
+            left: 92.5px;
+            animation: flicker 0.5s infinite alternate;
+        }
+        
+        @keyframes flicker {
+            0% { transform: scale(1); opacity: 1; }
+            100% { transform: scale(1.1); opacity: 0.8; }
+        }
+        
+        button {
+            background: #FFD700;
+            color: #6a11cb;
+            border: none;
+            padding: 1rem 2rem;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            margin: 1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        .personal-message {
+            margin-top: 2rem;
+            padding: 1.5rem;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 15px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        textarea {
+            width: 100%;
+            height: 100px;
+            padding: 1rem;
+            border-radius: 10px;
+            border: none;
+            background: rgba(255, 255, 255, 0.9);
+            font-size: 1rem;
+            margin-bottom: 1rem;
+            resize: none;
+        }
+        
+        footer {
+            margin-top: 3rem;
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+        
+        @media (max-width: 768px) {
+            h1 { font-size: 2.5rem; }
+            .age { font-size: 4rem; }
+            .countdown { flex-wrap: wrap; }
+            .countdown-item { min-width: 80px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>H.B.D Y TAQTOqA 🎉</h1>
+            <div class="age">24</div>
+            <p>كل عام وأنتي بألف خير! 🎂</p>
+        </header>
+        
+        <div class="message">
+            <p>ألف مبروك لقد أكملتي 24 ربيعاً! أتمنى لك عاماً مليئاً بالسعادة والنجاح والضحكات ي اجمل تقتوقه ف الدنيا. 🎈</p>
+        </div>
+        
+        <div class="countdown">
+            <div class="countdown-item">
+                <div class="countdown-number" id="days">0</div>
+                <div class="countdown-label">أيام</div>
+            </div>
+            <div class="countdown-item">
+                <div class="countdown-number" id="hours">0</div>
+                <div class="countdown-label">ساعات</div>
+            </div>
+            <div class="countdown-item">
+                <div class="countdown-number" id="minutes">0</div>
+                <div class="countdown-label">دقائق</div>
+            </div>
+            <div class="countdown-item">
+                <div class="countdown-number" id="seconds">0</div>
+                <div class="countdown-label">ثواني</div>
+            </div>
+        </div>
+        
+        <div class="cake">
+            <div class="cake-top"></div>
+            <div class="cake-base"></div>
+            <div class="candle"></div>
+            <div class="flame"></div>
+        </div>
+        
+        <button id="confettiBtn">انطلق بالألعاب النارية! 🎆</button>
+        <button id="musicBtn">تشغيل الموسيقى 🎵</button>
+        
+        <div class="personal-message">
+            <h3>أضف رسالتك الخاصة:</h3>
+            <textarea id="customMessage" placeholder="كل سنه وانتي طيبه ي توته.كل سنه وانتي جمبي ومعايا واحن بنوته عليا.كل سنه وانتي محققه كل احلامك.كل سنه وانتي ضحكتك منوره الدنيا كلها.كل سنه وانتي جمبي وافضل راسم الضحكه ع وشك ي اجمل وارق بنت ف الدنيا"></textarea>
+            <!-- <button id="saveMessage">حفظ الرسالة</button> -->
+        </div>
+        
+        <footer>
+            <p>صنع بكل الحب لشخص عزيز ❤️</p>
+        </footer>
+    </div>
+
+    <script>
+        // إنشاء البالونات
+        function createBalloons() {
+            const colors = ['#FF5252', '#FF4081', '#E040FB', '#7C4DFF', '#536DFE', '#448AFF', '#40C4FF', '#18FFFF', '#64FFDA', '#69F0AE'];
+            const balloonContainer = document.body;
+            
+            for (let i = 0; i < 30; i++) {
+                const balloon = document.createElement('div');
+                balloon.className = 'balloon';
+                balloon.style.left = Math.random() * 100 + 'vw';
+                balloon.style.bottom = '-60px';
+                balloon.style.background = colors[Math.floor(Math.random() * colors.length)];
+                balloon.style.animation = `floatUp ${10 + Math.random() * 20}s linear infinite`;
+                balloon.style.animationDelay = Math.random() * 5 + 's';
+                
+                balloonContainer.appendChild(balloon);
+            }
+            
+            // إضافة أنيميشن الطفو للبالونات
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes floatUp {
+                    0% { transform: translateY(0) rotate(0deg); }
+                    100% { transform: translateY(-100vh) rotate(360deg); }
+                }
+            `;
+            document.head.appendChild(style);
+        }
+        
+        // إنشاء الألعاب النارية
+        function createFirework(x, y) {
+            const firework = document.createElement('div');
+            firework.className = 'firework';
+            firework.style.left = x + 'px';
+            firework.style.top = y + 'px';
+            document.body.appendChild(firework);
+            
+            // تأثير انفجار الألعاب النارية
+            let particles = 30;
+            let angleIncrement = (Math.PI * 2) / particles;
+            
+            for (let i = 0; i < particles; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'firework';
+                particle.style.left = x + 'px';
+                particle.style.top = y + 'px';
+                particle.style.background = `hsl(${Math.random() * 360}, 100%, 50%)`;
+                document.body.appendChild(particle);
+                
+                const angle = i * angleIncrement;
+                const velocity = 2 + Math.random() * 2;
+                const vx = Math.cos(angle) * velocity;
+                const vy = Math.sin(angle) * velocity;
+                
+                let posX = x;
+                let posY = y;
+                
+                const animateParticle = () => {
+                    posX += vx;
+                    posY += vy;
+                    particle.style.left = posX + 'px';
+                    particle.style.top = posY + 'px';
+                    
+                    // تقليل حجم الجسيمات تدريجياً
+                    const size = parseFloat(particle.style.width) || 5;
+                    if (size > 0.5) {
+                        particle.style.width = (size - 0.1) + 'px';
+                        particle.style.height = (size - 0.1) + 'px';
+                        requestAnimationFrame(animateParticle);
+                    } else {
+                        particle.remove();
+                    }
+                };
+                
+                requestAnimationFrame(animateParticle);
+            }
+            
+            // إزالة الألعاب النارية بعد فترة
+            setTimeout(() => {
+                firework.remove();
+            }, 1000);
+        }
+        
+        // عداد التنازلي
+        function updateCountdown() {
+            // افترض أن الاحتفال يبدأ بعد 24 ساعة من الآن
+            const targetDate = new Date();
+            targetDate.setDate(targetDate.getDate() + 1);
+            
+            const now = new Date();
+            const diff = targetDate - now;
+            
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+            
+            document.getElementById('days').textContent = days;
+            document.getElementById('hours').textContent = hours;
+            document.getElementById('minutes').textContent = minutes;
+            document.getElementById('seconds').textContent = seconds;
+        }
+        
+        // تشغيل الموسيقى
+        function playMusic() {
+            const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+            const duration = 2;
+            const sampleRate = audioContext.sampleRate;
+            const numSamples = duration * sampleRate;
+            const buffer = audioContext.createBuffer(1, numSamples, sampleRate);
+            const data = buffer.getChannelData(0);
+            
+            // إنشاء نغمة موسيقية بسيطة
+            for (let i = 0; i < numSamples; i++) {
+                const t = i / sampleRate;
+                // نغمة "عيد ميلاد سعيد" مبسطة
+                const freq = i < numSamples / 4 ? 523.25 : // C5
+                             i < numSamples / 2 ? 587.33 : // D5
+                             i < numSamples * 3/4 ? 659.25 : // E5
+                             523.25; // C5
+                data[i] = 0.3 * Math.sin(2 * Math.PI * freq * t) * Math.exp(-0.5 * t);
+            }
+            
+            const source = audioContext.createBufferSource();
+            source.buffer = buffer;
+            source.connect(audioContext.destination);
+            source.start();
+        }
+        
+        // تهيئة الصفحة
+        document.addEventListener('DOMContentLoaded', function() {
+            createBalloons();
+            updateCountdown();
+            setInterval(updateCountdown, 1000);
+            
+            // زر الألعاب النارية
+            document.getElementById('confettiBtn').addEventListener('click', function() {
+                for (let i = 0; i < 50; i++) {
+                    setTimeout(() => {
+                        const x = Math.random() * window.innerWidth;
+                        const y = Math.random() * window.innerHeight;
+                        createFirework(x, y);
+                    }, i * 100);
+                }
+            });
+            
+            // زر الموسيقى
+            document.getElementById('musicBtn').addEventListener('click', playMusic);
+            
+            // حفظ الرسالة الشخصية
+            document.getElementById('saveMessage').addEventListener('click', function() {
+                const message = document.getElementById('customMessage').value;
+                if (message.trim() !== '') {
+                    alert('تم حفظ رسالتك: ' + message);
+                    // يمكنك هنا إضافة كود لإرسال الرسالة إلى الخادم أو حفظها محلياً
+                } else {
+                    alert('يرجى كتابة رسالة قبل الحفظ');
+                }
+            });
+            
+            // إضافة بعض الألعاب النارية العشوائية كل بضع ثوان
+            setInterval(() => {
+                if (Math.random() > 0.7) {
+                    const x = Math.random() * window.innerWidth;
+                    const y = Math.random() * window.innerHeight;
+                    createFirework(x, y);
+                }
+            }, 3000);
+        });
+    </script>
+</body>
+</html>
